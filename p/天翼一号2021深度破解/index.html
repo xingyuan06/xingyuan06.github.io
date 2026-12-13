@@ -1,0 +1,1358 @@
+<!doctype html><html lang=zh-cn dir=ltr><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><meta name=description content="天翼一号2021深度破解启动链验证，运行自己编译定制的uboot"><title>天翼一号2021深度破解</title><link rel=canonical href=https://wangqian06.github.io/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E6%B7%B1%E5%BA%A6%E7%A0%B4%E8%A7%A3/><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=preload as=style href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"><link rel=stylesheet href=/scss/style.min.6c875234350e518395efbf51958523b0852fb2215ab8cb81358f9317153eba2d.css><meta property='og:title' content="天翼一号2021深度破解"><meta property='og:description' content="天翼一号2021深度破解启动链验证，运行自己编译定制的uboot"><meta property='og:url' content='https://wangqian06.github.io/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E6%B7%B1%E5%BA%A6%E7%A0%B4%E8%A7%A3/'><meta property='og:site_name' content='我的博客'><meta property='og:type' content='article'><meta property='article:section' content='Post'><meta property='article:tag' content='ud710'><meta property='article:tag' content='天翼一号'><meta property='article:tag' content='avb'><meta property='article:tag' content='uboot'><meta property='article:published_time' content='2026-12-12T18:36:55+08:00'><meta property='article:modified_time' content='2026-12-12T18:36:55+08:00'><meta name=twitter:title content="天翼一号2021深度破解"><meta name=twitter:description content="天翼一号2021深度破解启动链验证，运行自己编译定制的uboot"><link rel="shortcut icon" href=/img/avatar.png></head><body class=article-page><script>(function(){const e="StackColorScheme";localStorage.getItem(e)||localStorage.setItem(e,"auto")})()</script><script>(function(){const t="StackColorScheme",e=localStorage.getItem(t),n=window.matchMedia("(prefers-color-scheme: dark)").matches===!0;e=="dark"||e==="auto"&&n?document.documentElement.dataset.scheme="dark":document.documentElement.dataset.scheme="light"})()</script><div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky"><button class="hamburger hamburger--spin" type=button id=toggle-menu aria-label=切换菜单>
+<span class=hamburger-box><span class=hamburger-inner></span></span></button><header><figure class=site-avatar><a href=/><img src=/img/avatar.png width=150 height=150 class=site-logo loading=lazy alt=Avatar>
+</a><span class=emoji>✏️</span></figure><div class=site-meta><h1 class=site-name><a href=/>我的博客</a></h1><h2 class=site-description>往前走，别回头。。。</h2></div></header><ol class=menu-social><li><a href=https://gitee.com/wangqian06 title=Gitee rel=me><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-cloud-code"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M11 18.004H6.657C4.085 18 2 15.993 2 13.517c0-2.475 2.085-4.482 4.657-4.482.393-1.762 1.794-3.2 3.675-3.773 1.88-.572 3.956-.193 5.444 1 1.488 1.19 2.162 3.007 1.77 4.769h.99a3.468 3.468.0 013.307 2.444"/><path d="M20 21l2-2-2-2"/><path d="M17 17l-2 2 2 2"/></svg></a></li><li><a href=https://github.com/wangqian06 title=GitHub rel=me><svg class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6.0 00-1.3-3.2 4.2 4.2.0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3.0 00-6.2.0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2.0 00-.1 3.2A4.6 4.6.0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li></ol><ol class=menu id=main-menu><li><a href=/><svg class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><polyline points="5 12 3 12 12 3 21 12 19 12"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+<span>主页</span></a></li><li><a href=/%E5%85%B3%E4%BA%8E/><svg class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+<span>关于</span></a></li><li><a href=/archives/><svg class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><rect x="3" y="4" width="18" height="4" rx="2"/><path d="M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+<span>归档</span></a></li><li><a href=/search/><svg class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+<span>搜索</span></a></li><li><a href=/%E9%93%BE%E6%8E%A5/><svg class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M10 14a3.5 3.5.0 005 0l4-4a3.5 3.5.0 00-5-5l-.5.5"/><path d="M14 10a3.5 3.5.0 00-5 0l-4 4a3.5 3.5.0 005 5l.5-.5"/></svg>
+<span>链接</span></a></li><li class=menu-bottom-section><ol class=menu><li id=i18n-switch><svg class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/></svg>
+<select name=language title=language onchange="window.location.href=this.selectedOptions[0].value"><option value=/en/>English</option><option value=/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E6%B7%B1%E5%BA%A6%E7%A0%B4%E8%A7%A3/ selected>简体中文</option></select></li><li id=dark-mode-toggle><svg class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="8" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<svg class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="16" cy="12" r="2"/><rect x="2" y="6" width="20" height="12" rx="6"/></svg>
+<span>暗色模式</span></li></ol></li></ol></aside><aside class="sidebar right-sidebar sticky"><section class="widget archives"><div class=widget-icon><svg class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg></div><h2 class="widget-title section-title">目录</h2><div class=widget--toc><nav class=toc-nav id=TableOfContents><ol><li><ol><li><ol><li><a href=#因此首先要破解安全启动>因此首先要破解安全启动</a></li></ol></li></ol></li><li><a href=#一破解bootrom对spl的校验>一、破解BootROM对spl的校验</a><ol><li><a href=#针对-ud710-的利用流程>针对 UD710 的利用流程</a></li><li><a href=#关键风险与限制>关键风险与限制</a></li><li><a href=#cve-2022-38691_38692>CVE-2022-38691_38692</a><ol><li><a href=#cve-2022-38691验证逻辑的缺失>CVE-2022-38691：验证逻辑的“缺失”</a></li><li><a href=#cve-2022-38692验证过程中的溢出>CVE-2022-38692：验证过程中的“溢出”</a></li><li><a href=#组合利用从漏洞到持久化绕过>组合利用：从漏洞到持久化绕过</a></li></ol></li><li><a href=#主要流程>主要流程</a><ol><li><a href=#但是目前启动的uboot会卡死死循环了因此需要下一步继续破解>但是目前启动的uboot会卡死，死循环了，因此需要下一步继续破解</a></li></ol></li></ol></li><li><a href=#二破解uboot启动中对sml-teecfg-tos-vbmeta的校验>二、破解uboot启动中对sml teecfg tos vbmeta的校验</a><ol><li><a href=#关键补丁gen_tos-noavb>关键补丁：gen_tos-noavb</a></li><li><a href=#主要流程-1>主要流程</a></li><li><a href=#目前uboot启动安卓崩溃重启进fastboot不显示调试信息不想拆机连接uart串口所以尝试使用屏幕输出调试信息>目前uboot启动安卓崩溃重启进fastboot不显示调试信息，不想拆机连接uart串口，所以尝试使用屏幕输出调试信息</a></li></ol></li><li><a href=#三修改uboot实现lcd屏幕显示调试信息>三、修改uboot实现lcd屏幕显示调试信息</a><ol><li><a href=#现在屏幕能打印调试信息了但是屏幕打印不够清晰直观继续实现usb-typec口模拟串口进入uboot命令行方便调试>现在屏幕能打印调试信息了，但是屏幕打印不够清晰直观，继续实现usb typec口模拟串口进入uboot命令行，方便调试</a></li></ol></li><li><a href=#四修改uboot实现usbterm功能>四、修改uboot实现usbterm功能</a></li><li><a href=#五修改uboot实现引导安卓系统>五、修改uboot实现引导安卓系统</a><ol><li><a href=#但是感觉目前uboot的可玩性还是不够高我希望能启动原生的安卓系统也可以启动自己编译定制的linux系统所以需要像电脑装双系统一样有一个开机grub的菜单选项>但是感觉目前uboot的可玩性还是不够高，我希望能启动原生的安卓系统，也可以启动自己编译定制的Linux系统，所以需要像电脑装双系统一样有一个开机grub的菜单选项</a></li></ol></li><li><a href=#六修改uboot实现开机默认进入启动菜单>六、修改uboot实现开机默认进入启动菜单</a></li><li><a href=#七最后的编译流程>七、最后的编译流程</a></li></ol></nav></div></section></aside><main class="main full-width"><article class=main-article><header class=article-header><div class=article-details><header class=article-category><a href=/categories/%E6%8A%80%E6%9C%AF/ style=background-color:#beefd9;color:#0f3d29>技术
+</a><a href=/categories/%E6%95%99%E7%A8%8B/ style=background-color:#dfbeef;color:#2f0f3d>教程</a></header><div class=article-title-wrapper><h2 class=article-title><a href=/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E6%B7%B1%E5%BA%A6%E7%A0%B4%E8%A7%A3/>天翼一号2021深度破解</a></h2><h3 class=article-subtitle>天翼一号2021深度破解启动链验证，运行自己编译定制的uboot</h3></div><footer class=article-meta><div class=inline-meta><svg class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><path d="M11.795 21H5a2 2 0 01-2-2V7a2 2 0 012-2h12a2 2 0 012 2v4"/><circle cx="18" cy="18" r="4"/><path d="M15 3v4"/><path d="M7 3v4"/><path d="M3 11h16"/><path d="M18 16.496V18l1 1"/></svg>
+<time class=article-time--published datetime=2026-12-12T18:36:55+08:00>2026年12月12日星期六</time>
+<svg class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+<time class=article-time--reading>阅读时长: 17 分钟</time></div></footer></div></header><aside class=article-toc><details><summary><div class=article-toc-title><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6-6 6"/></svg>
+<span>目录</span></div></summary><nav class=toc-nav><ol><li><ol><li><ol><li><a href=#因此首先要破解安全启动>因此首先要破解安全启动</a></li></ol></li></ol></li><li><a href=#一破解bootrom对spl的校验>一、破解BootROM对spl的校验</a><ol><li><a href=#针对-ud710-的利用流程>针对 UD710 的利用流程</a></li><li><a href=#关键风险与限制>关键风险与限制</a></li><li><a href=#cve-2022-38691_38692>CVE-2022-38691_38692</a><ol><li><a href=#cve-2022-38691验证逻辑的缺失>CVE-2022-38691：验证逻辑的“缺失”</a></li><li><a href=#cve-2022-38692验证过程中的溢出>CVE-2022-38692：验证过程中的“溢出”</a></li><li><a href=#组合利用从漏洞到持久化绕过>组合利用：从漏洞到持久化绕过</a></li></ol></li><li><a href=#主要流程>主要流程</a><ol><li><a href=#但是目前启动的uboot会卡死死循环了因此需要下一步继续破解>但是目前启动的uboot会卡死，死循环了，因此需要下一步继续破解</a></li></ol></li></ol></li><li><a href=#二破解uboot启动中对sml-teecfg-tos-vbmeta的校验>二、破解uboot启动中对sml teecfg tos vbmeta的校验</a><ol><li><a href=#关键补丁gen_tos-noavb>关键补丁：gen_tos-noavb</a></li><li><a href=#主要流程-1>主要流程</a></li><li><a href=#目前uboot启动安卓崩溃重启进fastboot不显示调试信息不想拆机连接uart串口所以尝试使用屏幕输出调试信息>目前uboot启动安卓崩溃重启进fastboot不显示调试信息，不想拆机连接uart串口，所以尝试使用屏幕输出调试信息</a></li></ol></li><li><a href=#三修改uboot实现lcd屏幕显示调试信息>三、修改uboot实现lcd屏幕显示调试信息</a><ol><li><a href=#现在屏幕能打印调试信息了但是屏幕打印不够清晰直观继续实现usb-typec口模拟串口进入uboot命令行方便调试>现在屏幕能打印调试信息了，但是屏幕打印不够清晰直观，继续实现usb typec口模拟串口进入uboot命令行，方便调试</a></li></ol></li><li><a href=#四修改uboot实现usbterm功能>四、修改uboot实现usbterm功能</a></li><li><a href=#五修改uboot实现引导安卓系统>五、修改uboot实现引导安卓系统</a><ol><li><a href=#但是感觉目前uboot的可玩性还是不够高我希望能启动原生的安卓系统也可以启动自己编译定制的linux系统所以需要像电脑装双系统一样有一个开机grub的菜单选项>但是感觉目前uboot的可玩性还是不够高，我希望能启动原生的安卓系统，也可以启动自己编译定制的Linux系统，所以需要像电脑装双系统一样有一个开机grub的菜单选项</a></li></ol></li><li><a href=#六修改uboot实现开机默认进入启动菜单>六、修改uboot实现开机默认进入启动菜单</a></li><li><a href=#七最后的编译流程>七、最后的编译流程</a></li></ol></nav></details></aside><section class=article-content><p><strong>深度修改ud710_bsp实现启动自己编译的uboot</strong></p><p>目前的uboot编译流程为：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_bsp
+</span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_bsp
+</span></span><span class=line><span class=cl><span class=nb>source</span> build/envsetup.sh
+</span></span><span class=line><span class=cl>lunch <span class=m>27</span>
+</span></span><span class=line><span class=cl>make <span class=nb>help</span>
+</span></span><span class=line><span class=cl>make distclean <span class=o>&amp;&amp;</span> make bootloader
+</span></span></code></pre></td></tr></table></div></div><p>但是自己编译的uboot无法运行，因为安全启动校验的问题，我们的uboot使用的开发测试的私钥</p><p>而市售机型普遍使用的fused熔断的私钥，我们没有</p><h4 id=因此首先要破解安全启动>因此首先要破解安全启动</h4><p>spl、uboot、sml、trustos、teecfg 这些镜像用的是展锐自己的 <strong>BTHD / SIMGHDR 签名格式</strong></p><ul><li>镜像前有 512 字节 <code>BTHD</code> 头，noavb中<code>imgheaderinsert</code>工具可以插入</li><li>镜像尾部有 <code>sprdsignedimageheader</code> + 证书 + RSA 签名，noavb中<code>sprd_sign</code>工具可以插入</li><li>证书里有 <code>hash_data = SHA256(payload)</code>，SPL/uboot 还有 <code>hash_key = SHA256(下一级公钥)</code></li><li>根是 <strong>BootROM 里 efuse 保存的 SPL 根公钥 hash</strong>（未熔断设备则信任展锐公开测试密钥）</li></ul><p><code>vbmeta</code>是最特殊的，它有avb头，但是在镜像尾部还有 <code>sprdsignedimageheader</code> + 证书 + RSA 签名</p><p>UD710 启动与校验链如下：</p><blockquote><p><strong>BootROM</strong> → <strong>SPL (fdl1)</strong> → <strong>SML/TOS/TEECFG</strong> → <strong>U-Boot</strong>（执行自身的 AVB 校验并传递状态） → <strong>Android 内核</strong></p></blockquote><p>这意味着，AVB 的“验”与“被验”关系分布在多个阶段：</p><ul><li><strong>BootROM层</strong>：校验spl或者fdl1镜像（根公钥 hash 在 efuse；未熔断机用公开测试钥）</li></ul><ul><li><strong>SPL 层</strong>：使用展锐专有的 <strong>DHTB + SIMGHDR</strong> 格式，对 <code>sml</code>、<code>trustos</code>、<code>teecfg</code>、<code>uboot</code> 分区做 RSA-2048 签名校验（ud710_bsp/bootloader/chipram/nand_spl/emmc_boot.c）。</li><li><strong>TrustOS 层</strong>：会介入对 Android 侧关键分区（如 <code>dtbo</code>）的校验，其校验失败会导致“硬失败”，无法绕过。</li><li><strong>U-Boot 层</strong>：这是 Android AVB 标准机制的主要执行者，负责校验 <code>boot</code>、<code>vbmeta</code>、<code>dtbo</code> 等安卓分区，并根据结果生成 <code>dm-verity</code> 命令行参数，传递给内核。</li></ul><h2 id=一破解bootrom对spl的校验>一、破解BootROM对spl的校验</h2><p>正常流程下，BootROM 收到 SPL/FDL1 后，会调用内部函数验证其 RSA 签名，失败则拒绝加载。</p><p>CVE-2022-38694<a class=link href=https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader target=_blank rel=noopener>TomKing062/CVE-2022-38694_unlock_bootloader</a>的本质是一个<strong>任意地址写入</strong>漏洞。BootROM 的恢复模式命令（如 <code>cmd_start</code>、<code>cmd_recv_data</code>）在处理数据时，<strong>未对目标内存地址进行充分校验</strong>，允许攻击者控制写入位置。这让你能在签名验证函数执行<strong>之前</strong>，向 BootROM 的关键内存区域写入数据，从而篡改其后续行为。</p><h3 id=针对-ud710-的利用流程>针对 UD710 的利用流程</h3><p>对于UD710（T7510/T740/T710）平台，关键参数和步骤如下：</p><ol><li><strong>确认目标地址</strong>：UD710 的 <strong>FDL1/SPL 加载地址</strong>是 <code>0x5500</code>。这是漏洞利用链中需要对齐的关键内存基准。</li><li><strong>准备 Payload</strong>：使用社区工具（如 <code>custom_exec_no_verify_*.bin</code>），它是一段约 96 字节的代码，作用是<strong>覆写 BootROM 中的签名验证函数指针</strong>，使其恒返回“真”。</li><li><strong>进入 BootROM 模式</strong>：将设备置于 BROM/FDL 模式（通常通过特定按键组合连接 USB）。</li><li><strong>执行漏洞利用</strong>：通过 <code>spd_dump</code> 等工具，先将 Payload 发送到设备，<strong>触发漏洞并覆盖验证函数</strong>。之后，BootROM 的签名校验机制即被绕过。</li><li><strong>加载自定义镜像</strong>：此时再发送你自定义的 SPL/FDL1，BootROM 会将其视为“已通过验证”并加载执行。</li></ol><h3 id=关键风险与限制>关键风险与限制</h3><ul><li><strong>一次性与持久性</strong>：此漏洞利用通常是<strong>一次性</strong>的，重启后失效。若想实现持久化绕过，关注 <a class=link href=https://github.com/TomKing062/CVE-2022-38691_38692 target=_blank rel=noopener>TomKing062/CVE-2022-38691_38692: Let&rsquo;s control Secure Boot Chain ourselves.</a> 项目，它们尝试在更早阶段（chipram）植入补丁。</li><li><strong>BootROM 不可修补</strong>：漏洞存在于只读的 BootROM 中，<strong>无法通过软件更新修复</strong>，这既是机会也是风险——一旦操作失误导致设备无法进入任何模式，恢复将非常困难。</li><li><strong>针对你设备的状态</strong>：你之前已解锁 Bootloader，这通常意味着设备可能<strong>没有熔断 eFuse</strong>，安全启动并非处于最严格状态。这可能会让漏洞利用过程相对顺利，但仍需以实际设备测试为准。</li></ul><p>这个漏洞让你能绕过 <strong>BootROM 对第一段代码（SPL/FDL1）的签名校验</strong>，为你后续替换自定义 SPL 或 U-Boot 打开了最底层的大门。</p><h3 id=cve-2022-38691_38692>CVE-2022-38691_38692</h3><p>CVE-2022-38691 和 CVE-2022-38692 是存在于展锐 BootROM 中、围绕 <strong>Certificate Type 0（证书类型 0）验证</strong> 的两个逻辑缺陷。它们通常被组合利用，目标是绕过 BootROM 对第一阶段引导程序（FDL1/SPL）的签名校验，从而实现持久化的自定义引导。</p><h4 id=cve-2022-38691验证逻辑的缺失>CVE-2022-38691：验证逻辑的“缺失”</h4><p>这个漏洞的核心是 <strong>BootROM 在处理 Certificate Type 0 时，没有执行应有的验证步骤</strong>。</p><p>BootROM 安全启动时，会解析镜像附带的证书。Certificate Type 0 是一种特定格式。CVE-2022-38691 的问题在于，BootROM 代码路径中<strong>缺少对这类证书的关键合法性检查</strong>，导致攻击者可以构造一个“格式上被接受、但实际未经合法授权”的证书，让 BootROM 误以为签名验证已通过。</p><h4 id=cve-2022-38692验证过程中的溢出>CVE-2022-38692：验证过程中的“溢出”</h4><p>这个漏洞是前一个问题的直接后果，属于<strong>内存缓冲区溢出</strong>。</p><p>在验证 Certificate Type 0 时，BootROM 会读取证书内的 <strong>RSA 公钥（模数、指数等字段）</strong>。CVE-2022-38692 源于 BootROM <strong>没有对这些 RSA 密钥字段的长度（size）做充分检查</strong>。攻击者可以在恶意证书中嵌入<strong>超长的 RSA 密钥数据</strong>，当 BootROM 将其拷贝到固定大小的栈缓冲区时，就会发生<strong>缓冲区溢出</strong>，覆盖相邻的内存区域，包括函数返回地址或关键指针。</p><h4 id=组合利用从漏洞到持久化绕过>组合利用：从漏洞到持久化绕过</h4><p>单独看，38691 是逻辑缺陷，38692 是内存破坏。但它们组合在一起，构成了完整的绕过链条：</p><ol><li><strong>利用 38691 让恶意证书“过关”</strong>：构造一个含有超大 RSA 密钥的 Certificate Type 0 证书。由于 38691 的验证缺失，这个异常证书不会被 BootROM 拒绝，从而顺利进入后续的解析流程。</li><li><strong>触发 38692 控制执行流</strong>：在解析这个证书的 RSA 密钥时，超长数据触发缓冲区溢出。精心构造的溢出数据可以<strong>覆盖 BootROM 内存中的关键函数指针或返回地址</strong>，将执行流劫持到攻击者预先布置的 Shellcode。</li><li><strong>实现持久化绕过</strong>：Shellcode 的作用通常是<strong>在内存中直接修改 BootROM 的签名校验逻辑</strong>，使其对后续加载的 FDL1/SPL <strong>无条件放行</strong>。由于这个修改发生在 BootROM 已加载但尚未完成对 FDL1/SPL 校验的时刻，因此后续加载的自定义 FDL1/SPL 就能<strong>持久性地</strong>在没有合法签名的情况下运行。</li></ol><h3 id=主要流程>主要流程</h3><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>gen_fdl1-dl fdl1.bin <span class=c1># 生成fdl1-dl.bin</span>
+</span></span><span class=line><span class=cl>gen_spl-unlock-legacy u-boot-spl-16k-emmc.bin <span class=c1># 生成spl-unlock.bin</span>
+</span></span><span class=line><span class=cl><span class=c1># 上面两步是解除spl对uboot，tos，sml，teecfg分区的校验</span>
+</span></span><span class=line><span class=cl>CVE-2022-38691_38692/patcher ./CVE-2022-38691_38692/cfg/ud710.cfg fdl1-dl.bin
+</span></span><span class=line><span class=cl>CVE-2022-38691_38692/patcher ./CVE-2022-38691_38692/cfg/ud710.cfg spl-unlock.bin 
+</span></span><span class=line><span class=cl><span class=c1># 这两步是利用漏洞跳过brom对spl的校验，就是对spl的证书加长进行brom缓冲区溢出攻击</span>
+</span></span><span class=line><span class=cl><span class=c1># 现在spl不会校验任何分区，可以运行任意可执行的uboot</span>
+</span></span></code></pre></td></tr></table></div></div><h4 id=但是目前启动的uboot会卡死死循环了因此需要下一步继续破解>但是目前启动的uboot会卡死，死循环了，因此需要下一步继续破解</h4><h2 id=二破解uboot启动中对sml-teecfg-tos-vbmeta的校验>二、破解uboot启动中对sml teecfg tos vbmeta的校验</h2><p>使用GitHub action noavb（不要用noavbv3黑屏）就可以，也可以使用我本地化的<a class=link href=https://github.com/wangqian06/ud710_local_noavb target=_blank rel=noopener>ud710_local_noavb</a>，把自己编译的uboot，加上原厂的sml，teecfg，tos，vbmeta全部重新签名一遍，就可以正常进入启动安卓内核流程</p><p>注意的是vbmeta要解除avb签名验证，就是用fastboot重新刷一遍，或者二进制编辑一下vbmeta的标志位0x7b=0x03再用spd_dump刷入（注意sdp_dump刷入vbmeta分区，会继续刷入vbmeta_bak分区，但是sdp_dump会修改vbmeta.img的0x7b=0x00，所以会导致vbmeta_bak的flag0x7b=0x00而vbmeta的flag0x7b=0x03，这是工具特性）</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bat data-lang=bat><span class=line><span class=cl>fastboot --disable-verity --disable-verification flash vbmeta E:\天翼一号\noavb\noavb-resigned\vbmeta.img
+</span></span></code></pre></td></tr></table></div></div><p>用官方的镜像（sml teecfg tos uboot vbmeta）加上noavb修补后刷入，再加上修改vbmeta的0x7B内容为0x03再次刷入（不修改vbmeta_bak分区）（放在E:\天翼一号\noavb\noavb-resigned），可以正常进安卓系统和twrp解密sdcard。这说明noavb这套修补签名工具是有效的。</p><p>理论上来说直接修改vbmeta的0x0000007B为0x03会导致uboot校验vbmeta不过，会切换到vbmeta_bak，然后因为vbmeta_bak没有修改flag为0x03所以校验通过（参考ud710_bsp/bootloader/u-boot15/lib/secureboot/common/sec_common.c:203-217），然后安卓linux内核启动只看vbmeta，这样原厂镜像经过noavb修补后就正常启动了。</p><h3 id=关键补丁gen_tos-noavb>关键补丁：gen_tos-noavb</h3><p>补丁工具源码在另一个仓库：<a class=link href=https://github.com/TomKing062/action_spd_dump_it/blob/main/gen_tos-noavb.c target=_blank rel=noopener>gen_tos-noavb.c</a>。它对 <code>tos.bin</code> 做的事是：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>1. 在 TOS 的代码/数据里找字符串 &#34;### enter avb_slot_verify. ###&#34;
+</span></span><span class=line><span class=cl>2. 从该字符串地址反向找 ADRP/ADD 引用（xref），确定是哪个函数在使用它
+</span></span><span class=line><span class=cl>3. 以 xref 为锚点，向前找函数序言、向后找函数结尾
+</span></span><span class=line><span class=cl>4. 在函数尾部找 &#34;mov w0, #imm&#34; + 连续 5 条 ldp + ret 的固定模式
+</span></span><span class=line><span class=cl>5. 把那条 mov 改写成 0x52800000
+</span></span></code></pre></td></tr></table></div></div><p><code>0x52800000</code> 就是 AArch64 的：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>mov w0, #0        ; MOVZ W0, #0
+</span></span></code></pre></td></tr></table></div></div><p>而 <code>avb_slot_verify</code> 的返回值 <code>0</code> 正好是 <code>AVB_SLOT_VERIFY_RESULT_OK</code>。也就是说，它把 <strong>AVB 校验包装函数的返回值强行设成“成功”</strong>。</p><h3 id=主要流程-1>主要流程</h3><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_local_noavb
+</span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_local_noavb
+</span></span><span class=line><span class=cl><span class=c1># 把自己编译的uboot放在input_files里命名为uboot.bin</span>
+</span></span><span class=line><span class=cl>./noavb.sh
+</span></span><span class=line><span class=cl><span class=c1># 输出在output_files</span>
+</span></span></code></pre></td></tr></table></div></div><h3 id=目前uboot启动安卓崩溃重启进fastboot不显示调试信息不想拆机连接uart串口所以尝试使用屏幕输出调试信息>目前uboot启动安卓崩溃重启进fastboot不显示调试信息，不想拆机连接uart串口，所以尝试使用屏幕输出调试信息</h3><h2 id=三修改uboot实现lcd屏幕显示调试信息>三、修改uboot实现lcd屏幕显示调试信息</h2><p>uboot自带了<code>lcd_printf</code>函数可以实现打印到屏幕上，现在把标准输出也镜像到屏幕，实现printf就可以打印到屏幕</p><p>主要修改<code>ud710_bsp/bootloader/u-boot15/common/console.c</code>插入<code>lcd_console_echo(s)</code>函数</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_console_echo</span><span class=p>(</span><span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>......</span>
+</span></span><span class=line><span class=cl>    <span class=p>......</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>gd</span><span class=o>-&gt;</span><span class=n>have_console</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=nf>pre_console_puts</span><span class=p>(</span><span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=n>gd</span><span class=o>-&gt;</span><span class=n>flags</span> <span class=o>&amp;</span> <span class=n>GD_FLG_DEVINIT</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=cm>/* Send to the standard output */</span>
+</span></span><span class=line><span class=cl>		<span class=nf>fputs</span><span class=p>(</span><span class=n>stdout</span><span class=p>,</span> <span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=cm>/* Mirror the same text on the LCD text console */</span>
+</span></span><span class=line><span class=cl>		<span class=nf>lcd_console_echo</span><span class=p>(</span><span class=n>s</span><span class=p>);</span><span class=c1>// 把字符串镜像到lcd屏幕
+</span></span></span><span class=line><span class=cl>	<span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=cm>/* Send directly to the handler */</span>
+</span></span><span class=line><span class=cl>		<span class=nf>pre_console_puts</span><span class=p>(</span><span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=nf>serial_puts</span><span class=p>(</span><span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>lcd_console_echo</code>实现在<code>ud710_bsp/bootloader/u-boot15/common/lcd.c</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cm>/* Called for every console write once attached (see common/console.c) */</span>
+</span></span><span class=line><span class=cl><span class=kt>void</span> <span class=nf>lcd_console_echo</span><span class=p>(</span><span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=n>s</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>lcd_is_enabled</span> <span class=o>||</span> <span class=n>s</span> <span class=o>==</span> <span class=nb>NULL</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=nf>lcd_puts</span><span class=p>(</span><span class=n>s</span><span class=p>);</span><span class=c1>// 调用lcd.c自带的lcd_puts函数
+</span></span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span></code></pre></td></tr></table></div></div><h3 id=现在屏幕能打印调试信息了但是屏幕打印不够清晰直观继续实现usb-typec口模拟串口进入uboot命令行方便调试>现在屏幕能打印调试信息了，但是屏幕打印不够清晰直观，继续实现usb typec口模拟串口进入uboot命令行，方便调试</h3><h2 id=四修改uboot实现usbterm功能>四、修改uboot实现usbterm功能</h2><p>修改<code>ud710_bsp/bootloader/u-boot15/drivers/usb/gadget/serial.c:137</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=k>static</span> <span class=kt>bool</span> <span class=n>use_acm</span> <span class=o>=</span> <span class=nb>true</span><span class=p>;</span>
+</span></span></code></pre></td></tr></table></div></div><p>增加<code>ud710_bsp/bootloader/u-boot15/drivers/usb/gadget/f_acm.c:25 425-442</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span><span class=lnt>12
+</span><span class=lnt>13
+</span><span class=lnt>14
+</span><span class=lnt>15
+</span><span class=lnt>16
+</span><span class=lnt>17
+</span><span class=lnt>18
+</span><span class=lnt>19
+</span><span class=lnt>20
+</span><span class=lnt>21
+</span><span class=lnt>22
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=n>usb_port_open</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>.....</span>
+</span></span><span class=line><span class=cl>		<span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>out_desc</span> <span class=o>=</span> <span class=nf>ep_choose</span><span class=p>(</span><span class=n>cdev</span><span class=o>-&gt;</span><span class=n>gadget</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>				<span class=n>acm</span><span class=o>-&gt;</span><span class=n>hs</span><span class=p>.</span><span class=n>out</span><span class=p>,</span> <span class=n>acm</span><span class=o>-&gt;</span><span class=n>fs</span><span class=p>.</span><span class=n>out</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=cm>/* assign endpoint descriptors, otherwise usb_ep_enable()
+</span></span></span><span class=line><span class=cl><span class=cm>		 * in gserial_connect() is called with a NULL descriptor and
+</span></span></span><span class=line><span class=cl><span class=cm>		 * the bulk endpoints are never enabled.
+</span></span></span><span class=line><span class=cl><span class=cm>		 */</span>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>in</span><span class=o>-&gt;</span><span class=n>desc</span> <span class=o>||</span> <span class=o>!</span><span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>out</span><span class=o>-&gt;</span><span class=n>desc</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=k>if</span> <span class=p>(</span><span class=nf>config_ep_by_speed</span><span class=p>(</span><span class=n>cdev</span><span class=o>-&gt;</span><span class=n>gadget</span><span class=p>,</span> <span class=n>f</span><span class=p>,</span> <span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>in</span><span class=p>)</span> <span class=o>||</span>
+</span></span><span class=line><span class=cl>			    <span class=nf>config_ep_by_speed</span><span class=p>(</span><span class=n>cdev</span><span class=o>-&gt;</span><span class=n>gadget</span><span class=p>,</span> <span class=n>f</span><span class=p>,</span> <span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>out</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>				<span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>in</span><span class=o>-&gt;</span><span class=n>desc</span> <span class=o>=</span> <span class=nb>NULL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>				<span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>.</span><span class=n>out</span><span class=o>-&gt;</span><span class=n>desc</span> <span class=o>=</span> <span class=nb>NULL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>				<span class=k>return</span> <span class=o>-</span><span class=n>EINVAL</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>			<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=n>result</span> <span class=o>=</span> <span class=nf>gserial_connect</span><span class=p>(</span><span class=o>&amp;</span><span class=n>acm</span><span class=o>-&gt;</span><span class=n>port</span><span class=p>,</span> <span class=n>acm</span><span class=o>-&gt;</span><span class=n>port_num</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=n>result</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>			<span class=k>return</span> <span class=n>result</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=p>}</span> <span class=k>else</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=o>-</span><span class=n>EINVAL</span><span class=p>;</span>
+</span></span></code></pre></td></tr></table></div></div><p>增加文件ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/usbterm.c</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span><span class=lnt>118
+</span><span class=lnt>119
+</span><span class=lnt>120
+</span><span class=lnt>121
+</span><span class=lnt>122
+</span><span class=lnt>123
+</span><span class=lnt>124
+</span><span class=lnt>125
+</span><span class=lnt>126
+</span><span class=lnt>127
+</span><span class=lnt>128
+</span><span class=lnt>129
+</span><span class=lnt>130
+</span><span class=lnt>131
+</span><span class=lnt>132
+</span><span class=lnt>133
+</span><span class=lnt>134
+</span><span class=lnt>135
+</span><span class=lnt>136
+</span><span class=lnt>137
+</span><span class=lnt>138
+</span><span class=lnt>139
+</span><span class=lnt>140
+</span><span class=lnt>141
+</span><span class=lnt>142
+</span><span class=lnt>143
+</span><span class=lnt>144
+</span><span class=lnt>145
+</span><span class=lnt>146
+</span><span class=lnt>147
+</span><span class=lnt>148
+</span><span class=lnt>149
+</span><span class=lnt>150
+</span><span class=lnt>151
+</span><span class=lnt>152
+</span><span class=lnt>153
+</span><span class=lnt>154
+</span><span class=lnt>155
+</span><span class=lnt>156
+</span><span class=lnt>157
+</span><span class=lnt>158
+</span><span class=lnt>159
+</span><span class=lnt>160
+</span><span class=lnt>161
+</span><span class=lnt>162
+</span><span class=lnt>163
+</span><span class=lnt>164
+</span><span class=lnt>165
+</span><span class=lnt>166
+</span><span class=lnt>167
+</span><span class=lnt>168
+</span><span class=lnt>169
+</span><span class=lnt>170
+</span><span class=lnt>171
+</span><span class=lnt>172
+</span><span class=lnt>173
+</span><span class=lnt>174
+</span><span class=lnt>175
+</span><span class=lnt>176
+</span><span class=lnt>177
+</span><span class=lnt>178
+</span><span class=lnt>179
+</span><span class=lnt>180
+</span><span class=lnt>181
+</span><span class=lnt>182
+</span><span class=lnt>183
+</span><span class=lnt>184
+</span><span class=lnt>185
+</span><span class=lnt>186
+</span><span class=lnt>187
+</span><span class=lnt>188
+</span><span class=lnt>189
+</span><span class=lnt>190
+</span><span class=lnt>191
+</span><span class=lnt>192
+</span><span class=lnt>193
+</span><span class=lnt>194
+</span><span class=lnt>195
+</span><span class=lnt>196
+</span><span class=lnt>197
+</span><span class=lnt>198
+</span><span class=lnt>199
+</span><span class=lnt>200
+</span><span class=lnt>201
+</span><span class=lnt>202
+</span><span class=lnt>203
+</span><span class=lnt>204
+</span><span class=lnt>205
+</span><span class=lnt>206
+</span><span class=lnt>207
+</span><span class=lnt>208
+</span><span class=lnt>209
+</span><span class=lnt>210
+</span><span class=lnt>211
+</span><span class=lnt>212
+</span><span class=lnt>213
+</span><span class=lnt>214
+</span><span class=lnt>215
+</span><span class=lnt>216
+</span><span class=lnt>217
+</span><span class=lnt>218
+</span><span class=lnt>219
+</span><span class=lnt>220
+</span><span class=lnt>221
+</span><span class=lnt>222
+</span><span class=lnt>223
+</span><span class=lnt>224
+</span><span class=lnt>225
+</span><span class=lnt>226
+</span><span class=lnt>227
+</span><span class=lnt>228
+</span><span class=lnt>229
+</span><span class=lnt>230
+</span><span class=lnt>231
+</span><span class=lnt>232
+</span><span class=lnt>233
+</span><span class=lnt>234
+</span><span class=lnt>235
+</span><span class=lnt>236
+</span><span class=lnt>237
+</span><span class=lnt>238
+</span><span class=lnt>239
+</span><span class=lnt>240
+</span><span class=lnt>241
+</span><span class=lnt>242
+</span><span class=lnt>243
+</span><span class=lnt>244
+</span><span class=lnt>245
+</span><span class=lnt>246
+</span><span class=lnt>247
+</span><span class=lnt>248
+</span><span class=lnt>249
+</span><span class=lnt>250
+</span><span class=lnt>251
+</span><span class=lnt>252
+</span><span class=lnt>253
+</span><span class=lnt>254
+</span><span class=lnt>255
+</span><span class=lnt>256
+</span><span class=lnt>257
+</span><span class=lnt>258
+</span><span class=lnt>259
+</span><span class=lnt>260
+</span><span class=lnt>261
+</span><span class=lnt>262
+</span><span class=lnt>263
+</span><span class=lnt>264
+</span><span class=lnt>265
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cm>/*
+</span></span></span><span class=line><span class=cl><span class=cm> * usbterm.c - U-Boot console over USB CDC-ACM (Type-C virtual serial port)
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * Boot mode &#34;usbterm&#34;:
+</span></span></span><span class=line><span class=cl><span class=cm> *   - initialise the DWC3 device controller and the gadget serial
+</span></span></span><span class=line><span class=cl><span class=cm> *     composite (CDC-ACM) that already exists in this BSP,
+</span></span></span><span class=line><span class=cl><span class=cm> *   - register a u-boot stdio device named &#34;usbterm&#34;,
+</span></span></span><span class=line><span class=cl><span class=cm> *   - attach stdin/stdout/stderr to it.
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * The normal console (serial + LCD mirror) is left untouched until the
+</span></span></span><span class=line><span class=cl><span class=cm> * switch, so early messages still show up on the LCD.
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * SPDX-License-Identifier: GPL-2.0+
+</span></span></span><span class=line><span class=cl><span class=cm> */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;common.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;stdio_dev.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;watchdog.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;boot_mode.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;linux/usb/ch9.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;linux/usb/usb_uboot.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>usb_serial_init</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>gs_open</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>gs_read</span><span class=p>(</span><span class=k>const</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=o>*</span><span class=n>buf</span><span class=p>,</span> <span class=kt>int</span> <span class=o>*</span><span class=n>count</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>gs_write</span><span class=p>(</span><span class=k>const</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=o>*</span><span class=n>buf</span><span class=p>,</span> <span class=kt>int</span> <span class=n>count</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>usb_is_configured</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>usb_is_port_open</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>char</span> <span class=n>lcd_is_enabled</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>drv_lcd_init</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_enable</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_printf</span><span class=p>(</span><span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=n>fmt</span><span class=p>,</span> <span class=p>...);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>set_backlight</span><span class=p>(</span><span class=kt>uint32_t</span> <span class=n>value</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_clear</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_position_cursor</span><span class=p>(</span><span class=kt>unsigned</span> <span class=n>col</span><span class=p>,</span> <span class=kt>unsigned</span> <span class=n>row</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#define USBTERM_RX_SIZE		512
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=k>struct</span> <span class=n>stdio_dev</span> <span class=n>usbterm_dev</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=n>usbterm_rx</span><span class=p>[</span><span class=n>USBTERM_RX_SIZE</span><span class=p>];</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=n>usbterm_rx_head</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=n>usbterm_rx_tail</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=n>usbterm_ready</span><span class=p>;</span>	<span class=cm>/* gadget configured and gs_open() done */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>usbterm_pump</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=nf>usb_gadget_handle_interrupts</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>usbterm_try_open</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=n>usbterm_ready</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>usb_is_configured</span><span class=p>())</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>gs_open</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=n>usbterm_ready</span> <span class=o>=</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usbterm_rx_avail</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=kt>int</span> <span class=n>n</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=n>usbterm_rx_head</span> <span class=o>&lt;</span> <span class=n>usbterm_rx_tail</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_try_open</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>usbterm_ready</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=n>n</span> <span class=o>=</span> <span class=n>USBTERM_RX_SIZE</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>gs_read</span><span class=p>(</span><span class=n>usbterm_rx</span><span class=p>,</span> <span class=o>&amp;</span><span class=n>n</span><span class=p>)</span> <span class=o>&amp;&amp;</span> <span class=n>n</span> <span class=o>&gt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=n>usbterm_rx_head</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>		<span class=n>usbterm_rx_tail</span> <span class=o>=</span> <span class=n>n</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usbterm_tstc</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=nf>usbterm_rx_avail</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usbterm_getc</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>while</span> <span class=p>(</span><span class=o>!</span><span class=nf>usbterm_rx_avail</span><span class=p>())</span>
+</span></span><span class=line><span class=cl>		<span class=nf>WATCHDOG_RESET</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=n>usbterm_rx</span><span class=p>[</span><span class=n>usbterm_rx_head</span><span class=o>++</span><span class=p>];</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>usbterm_putc</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>,</span> <span class=k>const</span> <span class=kt>char</span> <span class=n>c</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=kt>int</span> <span class=n>guard</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_try_open</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>usbterm_ready</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>while</span> <span class=p>(</span><span class=o>!</span><span class=nf>gs_write</span><span class=p>((</span><span class=k>const</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=o>*</span><span class=p>)</span><span class=o>&amp;</span><span class=n>c</span><span class=p>,</span> <span class=mi>1</span><span class=p>))</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=nf>WATCHDOG_RESET</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=o>++</span><span class=n>guard</span> <span class=o>&gt;</span> <span class=mi>100000</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>			<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>usbterm_puts</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>,</span> <span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=n>s</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=kt>int</span> <span class=n>len</span> <span class=o>=</span> <span class=nf>strlen</span><span class=p>(</span><span class=n>s</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=kt>int</span> <span class=n>guard</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_try_open</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>usbterm_ready</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>while</span> <span class=p>(</span><span class=n>len</span> <span class=o>&gt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=kt>int</span> <span class=n>n</span> <span class=o>=</span> <span class=nf>gs_write</span><span class=p>((</span><span class=k>const</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=o>*</span><span class=p>)</span><span class=n>s</span><span class=p>,</span> <span class=n>len</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=n>n</span> <span class=o>&gt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=n>s</span> <span class=o>+=</span> <span class=n>n</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>			<span class=n>len</span> <span class=o>-=</span> <span class=n>n</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>			<span class=n>guard</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=nf>WATCHDOG_RESET</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=o>++</span><span class=n>guard</span> <span class=o>&gt;</span> <span class=mi>500000</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>			<span class=k>break</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usbterm_start</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usbterm_stop</span><span class=p>(</span><span class=k>struct</span> <span class=n>stdio_dev</span> <span class=o>*</span><span class=n>dev</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/*
+</span></span></span><span class=line><span class=cl><span class=cm> * Bring the panel up like fastboot_mode()/normal boot do: init the
+</span></span></span><span class=line><span class=cl><span class=cm> * framebuffer + display controller, flip it on and enable the backlight,
+</span></span></span><span class=line><span class=cl><span class=cm> * then draw the mode banner on the LCD.
+</span></span></span><span class=line><span class=cl><span class=cm> */</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>usbterm_lcd_init</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=nf>drv_lcd_init</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>lcd_is_enabled</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] LCD init failed</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>lcd_enable</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=nf>set_backlight</span><span class=p>(</span><span class=n>BACKLIGHT_ON</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=cm>/* clear the boot menu text, start printing at the top of the panel */</span>
+</span></span><span class=line><span class=cl>	<span class=nf>lcd_clear</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>	<span class=nf>lcd_position_cursor</span><span class=p>(</span><span class=mi>0</span><span class=p>,</span> <span class=mi>6</span><span class=p>);</span><span class=c1>// 规避屏幕圆角，稍微往下一点
+</span></span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>usb_terminal_init</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=n>ulong</span> <span class=n>start</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_lcd_init</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] initialising USB CDC-ACM gadget...</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>usb_driver_init</span><span class=p>(</span><span class=n>USB_SPEED_FULL</span><span class=p>)</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] usb_driver_init failed</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>usb_serial_init</span><span class=p>()</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] usb_serial_init failed</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=n>start</span> <span class=o>=</span> <span class=nf>get_timer</span><span class=p>(</span><span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=k>while</span> <span class=p>(</span><span class=o>!</span><span class=nf>usb_is_configured</span><span class=p>())</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=nf>WATCHDOG_RESET</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=k>if</span> <span class=p>(</span><span class=nf>get_timer</span><span class=p>(</span><span class=n>start</span><span class=p>)</span> <span class=o>&gt;</span> <span class=mi>5000</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] enumeration timeout, will keep trying</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>			<span class=k>break</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>		<span class=nf>udelay</span><span class=p>(</span><span class=mi>1000</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>usb_is_configured</span><span class=p>())</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] USB enumerated, waiting for PC COM port...</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=n>start</span> <span class=o>=</span> <span class=nf>get_timer</span><span class=p>(</span><span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>while</span> <span class=p>(</span><span class=o>!</span><span class=nf>usb_is_port_open</span><span class=p>())</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>			<span class=nf>usbterm_pump</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>			<span class=nf>WATCHDOG_RESET</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>			<span class=k>if</span> <span class=p>(</span><span class=nf>get_timer</span><span class=p>(</span><span class=n>start</span><span class=p>)</span> <span class=o>&gt;</span> <span class=mi>15000</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>				<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] COM port not opened yet, continuing</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>				<span class=k>break</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>			<span class=p>}</span>
+</span></span><span class=line><span class=cl>			<span class=nf>udelay</span><span class=p>(</span><span class=mi>1000</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=p>}</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>memset</span><span class=p>(</span><span class=o>&amp;</span><span class=n>usbterm_dev</span><span class=p>,</span> <span class=mi>0</span><span class=p>,</span> <span class=k>sizeof</span><span class=p>(</span><span class=n>usbterm_dev</span><span class=p>));</span>
+</span></span><span class=line><span class=cl>	<span class=nf>strcpy</span><span class=p>(</span><span class=n>usbterm_dev</span><span class=p>.</span><span class=n>name</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>flags</span> <span class=o>=</span> <span class=n>DEV_FLAGS_INPUT</span> <span class=o>|</span> <span class=n>DEV_FLAGS_OUTPUT</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>start</span> <span class=o>=</span> <span class=n>usbterm_start</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>stop</span> <span class=o>=</span> <span class=n>usbterm_stop</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>putc</span> <span class=o>=</span> <span class=n>usbterm_putc</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>puts</span> <span class=o>=</span> <span class=n>usbterm_puts</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>tstc</span> <span class=o>=</span> <span class=n>usbterm_tstc</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm_dev</span><span class=p>.</span><span class=n>getc</span> <span class=o>=</span> <span class=n>usbterm_getc</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>stdio_register</span><span class=p>(</span><span class=o>&amp;</span><span class=n>usbterm_dev</span><span class=p>)</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] stdio_register failed</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>usbterm_try_open</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>console_assign</span><span class=p>(</span><span class=n>stdin</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>)</span> <span class=o>&lt;</span> <span class=mi>0</span> <span class=o>||</span>
+</span></span><span class=line><span class=cl>	    <span class=nf>console_assign</span><span class=p>(</span><span class=n>stdout</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>)</span> <span class=o>&lt;</span> <span class=mi>0</span> <span class=o>||</span>
+</span></span><span class=line><span class=cl>	    <span class=nf>console_assign</span><span class=p>(</span><span class=n>stderr</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>)</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] console_assign failed</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;==================================================</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34; U-Boot USB serial terminal (CDC-ACM / Type-C)</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;   help           - list commands</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;   cboot normal   - boot Android</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>	<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;==================================================</span><span class=se>\n\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>do_usbterm</span><span class=p>(</span><span class=kt>cmd_tbl_t</span> <span class=o>*</span><span class=n>cmdtp</span><span class=p>,</span> <span class=kt>int</span> <span class=n>flag</span><span class=p>,</span> <span class=kt>int</span> <span class=n>argc</span><span class=p>,</span> <span class=kt>char</span> <span class=o>*</span><span class=k>const</span> <span class=n>argv</span><span class=p>[])</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>	<span class=k>extern</span> <span class=kt>void</span> <span class=nf>normal_mode</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>if</span> <span class=p>(</span><span class=nf>usb_terminal_init</span><span class=p>()</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>		<span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[usbterm] init failed, falling back to normal boot</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>		<span class=nf>normal_mode</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>		<span class=k>return</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>	<span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>	<span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>U_BOOT_CMD</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>	<span class=n>usbterm</span><span class=p>,</span> <span class=mi>1</span><span class=p>,</span> <span class=mi>1</span><span class=p>,</span> <span class=n>do_usbterm</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>	<span class=s>&#34;enter USB CDC-ACM serial terminal mode&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>	<span class=s>&#34;</span><span class=se>\n</span><span class=s>    - expose the U-Boot console on the Type-C port (CDC-ACM)&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>);</span>
+</span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/ud710_7h10.c:158</code>环境变量命令为usbterm</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=nf>setenv</span><span class=p>(</span><span class=s>&#34;bootcmd&#34;</span><span class=p>,</span> <span class=s>&#34;bootmenu&#34;</span><span class=p>);</span>
+</span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/include/configs/ud710_7h10.h</code>的启动命令</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#define CONFIG_BOOTCOMMAND			&#34;usbterm&#34;
+</span></span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/common/cmd_role.c</code>环境变量命令为usbterm</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=k>case</span> <span class=nl>BOOTLOADER_MODE_LOAD</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>			<span class=nf>setenv</span><span class=p>(</span><span class=s>&#34;bootcmd&#34;</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>			<span class=nf>debugf</span><span class=p>(</span><span class=s>&#34;Get chipram env mode %x,go cboot</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span> <span class=n>boot_role</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>			<span class=k>break</span><span class=p>;</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/Makefile</code>增加<code>usbterm.o</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-makefile data-lang=makefile><span class=line><span class=cl><span class=nv>obj-y</span>	<span class=o>:=</span> ud710_7h10.o sdio_cfg.o ufs_cfg.o sprd_kp.o modem_entry.o pinmap-ud710.o ldo_sleep.o sprd_bl.o regulator_init.o lcd_printf.o sprd_uart_matrix_cfg.o usbterm.o
+</span></span></code></pre></td></tr></table></div></div><p>现在进uboot自动进入usbterm了，屏幕上默认打印usbterm的输出信息，使用串口软件配置为11800n1就可以连接uboot了</p><h2 id=五修改uboot实现引导安卓系统>五、修改uboot实现引导安卓系统</h2><p>有了串口调试就方便多了，目前是引导安卓系统崩溃，但是自己编译的twrp可以正常进去，就是无法解密sdcard。猜测应该是安全启动相关的问题。</p><p>最后通过和twrp的cmdline和dmesg内核信息对比，分析和<code>recovery.log</code>文件发现：</p><p>data分区不见了，没有挂载，因为设备文件不见了，最后排查和参考<code>bootloader/u-boot15/include/configs/ud710_20c11.h:377</code>的实现发现：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#define CONFIG_UFS_BOOTDEVICE &#34;androidboot.boot_devices=soc/soc:ap-apb/71900000.ufs&#34;
+</span></span></span></code></pre></td></tr></table></div></div><p>而我们的<code>bootloader/u-boot15/include/configs/ud710_7h10.h</code> 漏了 <code>CONFIG_SEND_STORAGE_TYPE</code> 和两个
+<code>CONFIG_*_BOOTDEVICE</code>，导致 uboot 从不给内核传 <code>androidboot.boot_devices</code>。init 因此不创建
+<code>/dev/block/by-name/*</code>：Android 找不到 <code>super</code>（看起来像“内核安全启动失败”然后回 fastboot），
+TWRP 找不到 <code>userdata</code>（表现为无法解密 sdcard）。</p><p><strong>只换 uboot 就坏、换回官方 uboot 就好，原因就在这里。</strong></p><p>所以修改<code>ud710_7h10.h</code>文件增加</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span><span class=lnt>2
+</span><span class=lnt>3
+</span><span class=lnt>4
+</span><span class=lnt>5
+</span><span class=lnt>6
+</span><span class=lnt>7
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cm>/*get flash type during uboot downloading*/</span>
+</span></span><span class=line><span class=cl><span class=cp>#define CONFIG_SEND_STORAGE_TYPE
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#if defined(CONFIG_UFS) &amp;&amp; defined(CONFIG_MMC)
+</span></span></span><span class=line><span class=cl><span class=cp>#define CONFIG_UFS_BOOTDEVICE	&#34;androidboot.boot_devices=soc/soc:ap-apb/71900000.ufs&#34;
+</span></span></span><span class=line><span class=cl><span class=cp>#define CONFIG_EMMC_BOOTDEVICE	&#34;androidboot.boot_devices=soc/soc:ap-apb/71400000.sdio&#34;
+</span></span></span><span class=line><span class=cl><span class=cp>#endif
+</span></span></span></code></pre></td></tr></table></div></div><p>成功启动进入安卓</p><h3 id=但是感觉目前uboot的可玩性还是不够高我希望能启动原生的安卓系统也可以启动自己编译定制的linux系统所以需要像电脑装双系统一样有一个开机grub的菜单选项>但是感觉目前uboot的可玩性还是不够高，我希望能启动原生的安卓系统，也可以启动自己编译定制的Linux系统，所以需要像电脑装双系统一样有一个开机grub的菜单选项</h3><h2 id=六修改uboot实现开机默认进入启动菜单>六、修改uboot实现开机默认进入启动菜单</h2><p>要有更多的可玩性，就加入开机菜单，增加文件<code>ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/bootmenu.c</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>  1
+</span><span class=lnt>  2
+</span><span class=lnt>  3
+</span><span class=lnt>  4
+</span><span class=lnt>  5
+</span><span class=lnt>  6
+</span><span class=lnt>  7
+</span><span class=lnt>  8
+</span><span class=lnt>  9
+</span><span class=lnt> 10
+</span><span class=lnt> 11
+</span><span class=lnt> 12
+</span><span class=lnt> 13
+</span><span class=lnt> 14
+</span><span class=lnt> 15
+</span><span class=lnt> 16
+</span><span class=lnt> 17
+</span><span class=lnt> 18
+</span><span class=lnt> 19
+</span><span class=lnt> 20
+</span><span class=lnt> 21
+</span><span class=lnt> 22
+</span><span class=lnt> 23
+</span><span class=lnt> 24
+</span><span class=lnt> 25
+</span><span class=lnt> 26
+</span><span class=lnt> 27
+</span><span class=lnt> 28
+</span><span class=lnt> 29
+</span><span class=lnt> 30
+</span><span class=lnt> 31
+</span><span class=lnt> 32
+</span><span class=lnt> 33
+</span><span class=lnt> 34
+</span><span class=lnt> 35
+</span><span class=lnt> 36
+</span><span class=lnt> 37
+</span><span class=lnt> 38
+</span><span class=lnt> 39
+</span><span class=lnt> 40
+</span><span class=lnt> 41
+</span><span class=lnt> 42
+</span><span class=lnt> 43
+</span><span class=lnt> 44
+</span><span class=lnt> 45
+</span><span class=lnt> 46
+</span><span class=lnt> 47
+</span><span class=lnt> 48
+</span><span class=lnt> 49
+</span><span class=lnt> 50
+</span><span class=lnt> 51
+</span><span class=lnt> 52
+</span><span class=lnt> 53
+</span><span class=lnt> 54
+</span><span class=lnt> 55
+</span><span class=lnt> 56
+</span><span class=lnt> 57
+</span><span class=lnt> 58
+</span><span class=lnt> 59
+</span><span class=lnt> 60
+</span><span class=lnt> 61
+</span><span class=lnt> 62
+</span><span class=lnt> 63
+</span><span class=lnt> 64
+</span><span class=lnt> 65
+</span><span class=lnt> 66
+</span><span class=lnt> 67
+</span><span class=lnt> 68
+</span><span class=lnt> 69
+</span><span class=lnt> 70
+</span><span class=lnt> 71
+</span><span class=lnt> 72
+</span><span class=lnt> 73
+</span><span class=lnt> 74
+</span><span class=lnt> 75
+</span><span class=lnt> 76
+</span><span class=lnt> 77
+</span><span class=lnt> 78
+</span><span class=lnt> 79
+</span><span class=lnt> 80
+</span><span class=lnt> 81
+</span><span class=lnt> 82
+</span><span class=lnt> 83
+</span><span class=lnt> 84
+</span><span class=lnt> 85
+</span><span class=lnt> 86
+</span><span class=lnt> 87
+</span><span class=lnt> 88
+</span><span class=lnt> 89
+</span><span class=lnt> 90
+</span><span class=lnt> 91
+</span><span class=lnt> 92
+</span><span class=lnt> 93
+</span><span class=lnt> 94
+</span><span class=lnt> 95
+</span><span class=lnt> 96
+</span><span class=lnt> 97
+</span><span class=lnt> 98
+</span><span class=lnt> 99
+</span><span class=lnt>100
+</span><span class=lnt>101
+</span><span class=lnt>102
+</span><span class=lnt>103
+</span><span class=lnt>104
+</span><span class=lnt>105
+</span><span class=lnt>106
+</span><span class=lnt>107
+</span><span class=lnt>108
+</span><span class=lnt>109
+</span><span class=lnt>110
+</span><span class=lnt>111
+</span><span class=lnt>112
+</span><span class=lnt>113
+</span><span class=lnt>114
+</span><span class=lnt>115
+</span><span class=lnt>116
+</span><span class=lnt>117
+</span><span class=lnt>118
+</span><span class=lnt>119
+</span><span class=lnt>120
+</span><span class=lnt>121
+</span><span class=lnt>122
+</span><span class=lnt>123
+</span><span class=lnt>124
+</span><span class=lnt>125
+</span><span class=lnt>126
+</span><span class=lnt>127
+</span><span class=lnt>128
+</span><span class=lnt>129
+</span><span class=lnt>130
+</span><span class=lnt>131
+</span><span class=lnt>132
+</span><span class=lnt>133
+</span><span class=lnt>134
+</span><span class=lnt>135
+</span><span class=lnt>136
+</span><span class=lnt>137
+</span><span class=lnt>138
+</span><span class=lnt>139
+</span><span class=lnt>140
+</span><span class=lnt>141
+</span><span class=lnt>142
+</span><span class=lnt>143
+</span><span class=lnt>144
+</span><span class=lnt>145
+</span><span class=lnt>146
+</span><span class=lnt>147
+</span><span class=lnt>148
+</span><span class=lnt>149
+</span><span class=lnt>150
+</span><span class=lnt>151
+</span><span class=lnt>152
+</span><span class=lnt>153
+</span><span class=lnt>154
+</span><span class=lnt>155
+</span><span class=lnt>156
+</span><span class=lnt>157
+</span><span class=lnt>158
+</span><span class=lnt>159
+</span><span class=lnt>160
+</span><span class=lnt>161
+</span><span class=lnt>162
+</span><span class=lnt>163
+</span><span class=lnt>164
+</span><span class=lnt>165
+</span><span class=lnt>166
+</span><span class=lnt>167
+</span><span class=lnt>168
+</span><span class=lnt>169
+</span><span class=lnt>170
+</span><span class=lnt>171
+</span><span class=lnt>172
+</span><span class=lnt>173
+</span><span class=lnt>174
+</span><span class=lnt>175
+</span><span class=lnt>176
+</span><span class=lnt>177
+</span><span class=lnt>178
+</span><span class=lnt>179
+</span><span class=lnt>180
+</span><span class=lnt>181
+</span><span class=lnt>182
+</span><span class=lnt>183
+</span><span class=lnt>184
+</span><span class=lnt>185
+</span><span class=lnt>186
+</span><span class=lnt>187
+</span><span class=lnt>188
+</span><span class=lnt>189
+</span><span class=lnt>190
+</span><span class=lnt>191
+</span><span class=lnt>192
+</span><span class=lnt>193
+</span><span class=lnt>194
+</span><span class=lnt>195
+</span><span class=lnt>196
+</span><span class=lnt>197
+</span><span class=lnt>198
+</span><span class=lnt>199
+</span><span class=lnt>200
+</span><span class=lnt>201
+</span><span class=lnt>202
+</span><span class=lnt>203
+</span><span class=lnt>204
+</span><span class=lnt>205
+</span><span class=lnt>206
+</span><span class=lnt>207
+</span><span class=lnt>208
+</span><span class=lnt>209
+</span><span class=lnt>210
+</span><span class=lnt>211
+</span><span class=lnt>212
+</span><span class=lnt>213
+</span><span class=lnt>214
+</span><span class=lnt>215
+</span><span class=lnt>216
+</span><span class=lnt>217
+</span><span class=lnt>218
+</span><span class=lnt>219
+</span><span class=lnt>220
+</span><span class=lnt>221
+</span><span class=lnt>222
+</span><span class=lnt>223
+</span><span class=lnt>224
+</span><span class=lnt>225
+</span><span class=lnt>226
+</span><span class=lnt>227
+</span><span class=lnt>228
+</span><span class=lnt>229
+</span><span class=lnt>230
+</span><span class=lnt>231
+</span><span class=lnt>232
+</span><span class=lnt>233
+</span><span class=lnt>234
+</span><span class=lnt>235
+</span><span class=lnt>236
+</span><span class=lnt>237
+</span><span class=lnt>238
+</span><span class=lnt>239
+</span><span class=lnt>240
+</span><span class=lnt>241
+</span><span class=lnt>242
+</span><span class=lnt>243
+</span><span class=lnt>244
+</span><span class=lnt>245
+</span><span class=lnt>246
+</span><span class=lnt>247
+</span><span class=lnt>248
+</span><span class=lnt>249
+</span><span class=lnt>250
+</span><span class=lnt>251
+</span><span class=lnt>252
+</span><span class=lnt>253
+</span><span class=lnt>254
+</span><span class=lnt>255
+</span><span class=lnt>256
+</span><span class=lnt>257
+</span><span class=lnt>258
+</span><span class=lnt>259
+</span><span class=lnt>260
+</span><span class=lnt>261
+</span><span class=lnt>262
+</span><span class=lnt>263
+</span><span class=lnt>264
+</span><span class=lnt>265
+</span><span class=lnt>266
+</span><span class=lnt>267
+</span><span class=lnt>268
+</span><span class=lnt>269
+</span><span class=lnt>270
+</span><span class=lnt>271
+</span><span class=lnt>272
+</span><span class=lnt>273
+</span><span class=lnt>274
+</span><span class=lnt>275
+</span><span class=lnt>276
+</span><span class=lnt>277
+</span><span class=lnt>278
+</span><span class=lnt>279
+</span><span class=lnt>280
+</span><span class=lnt>281
+</span><span class=lnt>282
+</span><span class=lnt>283
+</span><span class=lnt>284
+</span><span class=lnt>285
+</span><span class=lnt>286
+</span><span class=lnt>287
+</span><span class=lnt>288
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cm>/*
+</span></span></span><span class=line><span class=cl><span class=cm> * bootmenu.c - on-screen boot menu for ud710_7h10 (Tianyi No.1 2021)
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * The menu is drawn with the u-boot LCD console, so it always matches the
+</span></span></span><span class=line><span class=cl><span class=cm> * console geometry (rows/cols) and can never leave the visible area:
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> *        U-Boot Boot Menu
+</span></span></span><span class=line><span class=cl><span class=cm> *        -----------------
+</span></span></span><span class=line><span class=cl><span class=cm> *           normal
+</span></span></span><span class=line><span class=cl><span class=cm> *           recovery
+</span></span></span><span class=line><span class=cl><span class=cm> *           fastboot
+</span></span></span><span class=line><span class=cl><span class=cm> *        &gt;  usbterm
+</span></span></span><span class=line><span class=cl><span class=cm> *        Auto boot in 5 s   VOL+/- move   POWER ok
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * VOL_UP / VOL_DOWN move the cursor, the power key confirms.  Any key press
+</span></span></span><span class=line><span class=cl><span class=cm> * restarts the timeout, so the menu waits another MENU_TIMEOUT_MS.  If nothing
+</span></span></span><span class=line><span class=cl><span class=cm> * is pressed the highlighted entry is booted (default: usbterm).
+</span></span></span><span class=line><span class=cl><span class=cm> *
+</span></span></span><span class=line><span class=cl><span class=cm> * SPDX-License-Identifier: GPL-2.0+
+</span></span></span><span class=line><span class=cl><span class=cm> */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;common.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;command.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;boot_mode.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;lcd.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;linux/input.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl><span class=cp>#include</span> <span class=cpf>&lt;asm/arch/sprd_eic.h&gt;</span><span class=cp>
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>drv_lcd_init</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>lcd_enable</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>void</span> <span class=nf>set_backlight</span><span class=p>(</span><span class=kt>uint32_t</span> <span class=n>value</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>unsigned</span> <span class=kt>char</span> <span class=nf>board_key_scan</span><span class=p>(</span><span class=kt>void</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>sprd_eic_get</span><span class=p>(</span><span class=kt>unsigned</span> <span class=n>offset</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=k>extern</span> <span class=kt>int</span> <span class=nf>sprd_eic_request</span><span class=p>(</span><span class=kt>unsigned</span> <span class=n>offset</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#define MENU_TIMEOUT_MS    5000
+</span></span></span><span class=line><span class=cl><span class=cp>#define MENU_ITEM_CNT      4
+</span></span></span><span class=line><span class=cl><span class=cp>#define MENU_DEFAULT_ITEM  3    </span><span class=cm>/* usbterm */</span><span class=cp>
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=k>const</span> <span class=n>menu_name</span><span class=p>[</span><span class=n>MENU_ITEM_CNT</span><span class=p>]</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;normal&#34;</span><span class=p>,</span> <span class=s>&#34;recovery&#34;</span><span class=p>,</span> <span class=s>&#34;fastboot&#34;</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>};</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=k>const</span> <span class=n>menu_cmd</span><span class=p>[</span><span class=n>MENU_ITEM_CNT</span><span class=p>]</span> <span class=o>=</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;cboot normal&#34;</span><span class=p>,</span> <span class=s>&#34;cboot recovery&#34;</span><span class=p>,</span> <span class=s>&#34;cboot fastboot&#34;</span><span class=p>,</span> <span class=s>&#34;usbterm&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>};</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=n>m_cols</span><span class=p>,</span> <span class=n>m_rows</span><span class=p>,</span> <span class=n>m_width</span><span class=p>,</span> <span class=n>m_row0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>menu_geometry</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=n>m_cols</span> <span class=o>=</span> <span class=nf>lcd_get_screen_columns</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=n>m_rows</span> <span class=o>=</span> <span class=nf>lcd_get_screen_rows</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>m_cols</span> <span class=o>&lt;</span> <span class=mi>24</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>m_cols</span> <span class=o>=</span> <span class=mi>24</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>m_rows</span> <span class=o>&lt;</span> <span class=mi>12</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>m_rows</span> <span class=o>=</span> <span class=mi>12</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>m_width</span> <span class=o>=</span> <span class=n>m_cols</span> <span class=o>-</span> <span class=mi>4</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>m_width</span> <span class=o>&gt;</span> <span class=mi>44</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>m_width</span> <span class=o>=</span> <span class=mi>44</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>m_row0</span> <span class=o>=</span> <span class=p>(</span><span class=n>m_rows</span> <span class=o>-</span> <span class=p>(</span><span class=n>MENU_ITEM_CNT</span> <span class=o>+</span> <span class=mi>6</span><span class=p>))</span> <span class=o>/</span> <span class=mi>2</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>m_row0</span> <span class=o>&lt;</span> <span class=mi>1</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>m_row0</span> <span class=o>=</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>draw_row</span><span class=p>(</span><span class=kt>int</span> <span class=n>row</span><span class=p>,</span> <span class=k>const</span> <span class=kt>char</span> <span class=o>*</span><span class=n>text</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>char</span> <span class=n>buf</span><span class=p>[</span><span class=mi>80</span><span class=p>];</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>i</span><span class=p>,</span> <span class=n>n</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>row</span> <span class=o>&lt;</span> <span class=mi>0</span> <span class=o>||</span> <span class=n>row</span> <span class=o>&gt;=</span> <span class=n>m_rows</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>n</span> <span class=o>=</span> <span class=nf>strlen</span><span class=p>(</span><span class=n>text</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>n</span> <span class=o>&gt;</span> <span class=n>m_width</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>n</span> <span class=o>=</span> <span class=n>m_width</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=p>(</span><span class=n>i</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=n>i</span> <span class=o>&lt;</span> <span class=n>m_width</span><span class=p>;</span> <span class=n>i</span><span class=o>++</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>buf</span><span class=p>[</span><span class=n>i</span><span class=p>]</span> <span class=o>=</span> <span class=p>(</span><span class=n>i</span> <span class=o>&lt;</span> <span class=n>n</span><span class=p>)</span> <span class=o>?</span> <span class=n>text</span><span class=p>[</span><span class=n>i</span><span class=p>]</span> <span class=o>:</span> <span class=sc>&#39; &#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=n>buf</span><span class=p>[</span><span class=n>m_width</span><span class=p>]</span> <span class=o>=</span> <span class=sc>&#39;\0&#39;</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>lcd_position_cursor</span><span class=p>((</span><span class=n>m_cols</span> <span class=o>-</span> <span class=n>m_width</span><span class=p>)</span> <span class=o>/</span> <span class=mi>2</span><span class=p>,</span> <span class=n>row</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>lcd_puts</span><span class=p>(</span><span class=n>buf</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>draw_footer</span><span class=p>(</span><span class=kt>int</span> <span class=n>remain</span><span class=p>,</span> <span class=kt>int</span> <span class=n>auto_boot</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>char</span> <span class=n>buf</span><span class=p>[</span><span class=mi>96</span><span class=p>];</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>auto_boot</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=nf>sprintf</span><span class=p>(</span><span class=n>buf</span><span class=p>,</span> <span class=s>&#34;Auto boot in %d s   VOL+/- move   POWER ok&#34;</span><span class=p>,</span> <span class=n>remain</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span>
+</span></span><span class=line><span class=cl>        <span class=nf>sprintf</span><span class=p>(</span><span class=n>buf</span><span class=p>,</span> <span class=s>&#34;Auto boot cancelled     VOL+/-   POWER ok&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>draw_row</span><span class=p>(</span><span class=n>m_row0</span> <span class=o>+</span> <span class=n>MENU_ITEM_CNT</span> <span class=o>+</span> <span class=mi>3</span><span class=p>,</span> <span class=n>buf</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>void</span> <span class=nf>menu_draw</span><span class=p>(</span><span class=kt>int</span> <span class=n>sel</span><span class=p>,</span> <span class=kt>int</span> <span class=n>remain</span><span class=p>,</span> <span class=kt>int</span> <span class=n>auto_boot</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>char</span> <span class=n>buf</span><span class=p>[</span><span class=mi>96</span><span class=p>];</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>i</span><span class=p>,</span> <span class=n>row</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>menu_geometry</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>row</span> <span class=o>=</span> <span class=n>m_row0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=nf>draw_row</span><span class=p>(</span><span class=n>row</span><span class=o>++</span><span class=p>,</span> <span class=s>&#34;U-Boot Boot Menu&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>draw_row</span><span class=p>(</span><span class=n>row</span><span class=o>++</span><span class=p>,</span> <span class=s>&#34;-----------------&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=p>(</span><span class=n>i</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span> <span class=n>i</span> <span class=o>&lt;</span> <span class=n>MENU_ITEM_CNT</span><span class=p>;</span> <span class=n>i</span><span class=o>++</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nf>sprintf</span><span class=p>(</span><span class=n>buf</span><span class=p>,</span> <span class=s>&#34;%s %s&#34;</span><span class=p>,</span> <span class=p>(</span><span class=n>i</span> <span class=o>==</span> <span class=n>sel</span><span class=p>)</span> <span class=o>?</span> <span class=s>&#34;&gt;&#34;</span> <span class=o>:</span> <span class=s>&#34; &#34;</span><span class=p>,</span> <span class=n>menu_name</span><span class=p>[</span><span class=n>i</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>        <span class=nf>draw_row</span><span class=p>(</span><span class=n>row</span><span class=o>++</span><span class=p>,</span> <span class=n>buf</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>draw_row</span><span class=p>(</span><span class=n>row</span><span class=o>++</span><span class=p>,</span> <span class=s>&#34;&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>draw_footer</span><span class=p>(</span><span class=n>remain</span><span class=p>,</span> <span class=n>auto_boot</span><span class=p>);</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/* ---------------- keys ---------------- */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cp>#define KEY_NONE (-1)
+</span></span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/*
+</span></span></span><span class=line><span class=cl><span class=cm> * Power key: EIC_PBINT / EIC_PBINT2 are PMIC EIC lines.  Their polarity is
+</span></span></span><span class=line><span class=cl><span class=cm> * not the same on every board, so instead of assuming a level we take a
+</span></span></span><span class=line><span class=cl><span class=cm> * baseline when the menu starts and treat a change as a press.
+</span></span></span><span class=line><span class=cl><span class=cm> */</span>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>pwr_state</span><span class=p>(</span><span class=kt>void</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>v</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>sprd_eic_request</span><span class=p>(</span><span class=n>EIC_PBINT</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>sprd_eic_request</span><span class=p>(</span><span class=n>EIC_PBINT2</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=nf>udelay</span><span class=p>(</span><span class=mi>1000</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nf>sprd_eic_get</span><span class=p>(</span><span class=n>EIC_PBINT</span><span class=p>)</span> <span class=o>&gt;</span> <span class=mi>0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>v</span> <span class=o>|=</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nf>sprd_eic_get</span><span class=p>(</span><span class=n>EIC_PBINT2</span><span class=p>)</span> <span class=o>&gt;</span> <span class=mi>0</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>v</span> <span class=o>|=</span> <span class=mi>2</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>v</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>do_menu</span><span class=p>(</span><span class=kt>int</span> <span class=n>timeout_ms</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>sel</span> <span class=o>=</span> <span class=n>MENU_DEFAULT_ITEM</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>last_raw</span> <span class=o>=</span> <span class=n>KEY_NONE</span><span class=p>,</span> <span class=n>held</span> <span class=o>=</span> <span class=n>KEY_NONE</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>pwr_base</span><span class=p>,</span> <span class=n>pwr_cnt</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=n>ulong</span> <span class=n>start</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>last_remain</span> <span class=o>=</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>auto_boot</span> <span class=o>=</span> <span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>pwr_base</span> <span class=o>=</span> <span class=nf>pwr_state</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=n>start</span> <span class=o>=</span> <span class=nf>get_timer</span><span class=p>(</span><span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>menu_draw</span><span class=p>(</span><span class=n>sel</span><span class=p>,</span> <span class=p>(</span><span class=n>timeout_ms</span> <span class=o>+</span> <span class=mi>999</span><span class=p>)</span> <span class=o>/</span> <span class=mi>1000</span><span class=p>,</span> <span class=n>auto_boot</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=p>(;;)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=n>ulong</span> <span class=n>elapsed</span> <span class=o>=</span> <span class=nf>get_timer</span><span class=p>(</span><span class=n>start</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>        <span class=kt>int</span> <span class=n>remain</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=kt>int</span> <span class=n>key</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=n>auto_boot</span> <span class=o>&amp;&amp;</span> <span class=p>(</span><span class=kt>int</span><span class=p>)</span><span class=n>elapsed</span> <span class=o>&gt;=</span> <span class=n>timeout_ms</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=n>sel</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=n>remain</span> <span class=o>=</span> <span class=p>(</span><span class=n>timeout_ms</span> <span class=o>-</span> <span class=p>(</span><span class=kt>int</span><span class=p>)</span><span class=n>elapsed</span> <span class=o>+</span> <span class=mi>999</span><span class=p>)</span> <span class=o>/</span> <span class=mi>1000</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=n>key</span> <span class=o>=</span> <span class=nf>board_key_scan</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>==</span> <span class=n>KEY_RESERVED</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=n>key</span> <span class=o>=</span> <span class=n>KEY_NONE</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>==</span> <span class=n>last_raw</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>!=</span> <span class=n>KEY_NONE</span> <span class=o>&amp;&amp;</span> <span class=n>key</span> <span class=o>!=</span> <span class=n>held</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>                <span class=n>held</span> <span class=o>=</span> <span class=n>key</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>                <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>==</span> <span class=n>KEY_VOLUMEUP</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                    <span class=n>sel</span> <span class=o>=</span> <span class=p>(</span><span class=n>sel</span> <span class=o>+</span> <span class=n>MENU_ITEM_CNT</span> <span class=o>-</span> <span class=mi>1</span><span class=p>)</span> <span class=o>%</span> <span class=n>MENU_ITEM_CNT</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>                <span class=k>else</span> <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>==</span> <span class=n>KEY_VOLUMEDOWN</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                    <span class=n>sel</span> <span class=o>=</span> <span class=p>(</span><span class=n>sel</span> <span class=o>+</span> <span class=mi>1</span><span class=p>)</span> <span class=o>%</span> <span class=n>MENU_ITEM_CNT</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>                <span class=cm>/* any key press cancels the automatic boot */</span>
+</span></span><span class=line><span class=cl>                <span class=n>auto_boot</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>                <span class=n>last_remain</span> <span class=o>=</span> <span class=o>-</span><span class=mi>1</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>                <span class=nf>menu_draw</span><span class=p>(</span><span class=n>sel</span><span class=p>,</span> <span class=mi>0</span><span class=p>,</span> <span class=n>auto_boot</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>            <span class=p>}</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=n>last_raw</span> <span class=o>=</span> <span class=n>key</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=p>(</span><span class=n>key</span> <span class=o>==</span> <span class=n>KEY_NONE</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                <span class=n>held</span> <span class=o>=</span> <span class=n>KEY_NONE</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=nf>pwr_state</span><span class=p>()</span> <span class=o>!=</span> <span class=n>pwr_base</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=k>if</span> <span class=p>(</span><span class=o>++</span><span class=n>pwr_cnt</span> <span class=o>&gt;=</span> <span class=mi>3</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>                <span class=k>return</span> <span class=n>sel</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span> <span class=k>else</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=n>pwr_cnt</span> <span class=o>=</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=n>auto_boot</span> <span class=o>&amp;&amp;</span> <span class=n>remain</span> <span class=o>!=</span> <span class=n>last_remain</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=n>last_remain</span> <span class=o>=</span> <span class=n>remain</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>            <span class=nf>draw_footer</span><span class=p>(</span><span class=n>remain</span><span class=p>,</span> <span class=mi>1</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nf>mdelay</span><span class=p>(</span><span class=mi>30</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/* ---------------- commands ---------------- */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>do_bootmenu</span><span class=p>(</span><span class=kt>cmd_tbl_t</span> <span class=o>*</span><span class=n>cmdtp</span><span class=p>,</span> <span class=kt>int</span> <span class=n>flag</span><span class=p>,</span> <span class=kt>int</span> <span class=n>argc</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                       <span class=kt>char</span> <span class=o>*</span><span class=k>const</span> <span class=n>argv</span><span class=p>[])</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>timeout</span> <span class=o>=</span> <span class=n>MENU_TIMEOUT_MS</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>sel</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=n>argc</span> <span class=o>&gt;</span> <span class=mi>1</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=n>timeout</span> <span class=o>=</span> <span class=nf>simple_strtoul</span><span class=p>(</span><span class=n>argv</span><span class=p>[</span><span class=mi>1</span><span class=p>],</span> <span class=nb>NULL</span><span class=p>,</span> <span class=mi>10</span><span class=p>)</span> <span class=o>*</span> <span class=mi>1000</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>lcd_is_enabled</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nf>drv_lcd_init</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=p>(</span><span class=o>!</span><span class=n>lcd_is_enabled</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>            <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[bootmenu] LCD not available, booting usbterm</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>            <span class=nf>run_command</span><span class=p>(</span><span class=s>&#34;usbterm&#34;</span><span class=p>,</span> <span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>        <span class=p>}</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>lcd_enable</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=nf>set_backlight</span><span class=p>(</span><span class=n>BACKLIGHT_ON</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>menu_geometry</span><span class=p>();</span>
+</span></span><span class=line><span class=cl>    <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[bootmenu] panel %dx%d cols=%d rows=%d row0=%d</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>           <span class=n>panel_info</span><span class=p>.</span><span class=n>vl_col</span><span class=p>,</span> <span class=n>panel_info</span><span class=p>.</span><span class=n>vl_row</span><span class=p>,</span> <span class=n>m_cols</span><span class=p>,</span> <span class=n>m_rows</span><span class=p>,</span> <span class=n>m_row0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>sel</span> <span class=o>=</span> <span class=nf>do_menu</span><span class=p>(</span><span class=n>timeout</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[bootmenu] booting &#39;%s&#39; (%s)</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>           <span class=n>menu_name</span><span class=p>[</span><span class=n>sel</span><span class=p>],</span> <span class=n>menu_cmd</span><span class=p>[</span><span class=n>sel</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=p>(</span><span class=nf>run_command</span><span class=p>(</span><span class=n>menu_cmd</span><span class=p>[</span><span class=n>sel</span><span class=p>],</span> <span class=mi>0</span><span class=p>)</span> <span class=o>!=</span> <span class=mi>0</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;[bootmenu] &#39;%s&#39; failed, fallback to usbterm</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>               <span class=n>menu_cmd</span><span class=p>[</span><span class=n>sel</span><span class=p>]);</span>
+</span></span><span class=line><span class=cl>        <span class=nf>run_command</span><span class=p>(</span><span class=s>&#34;usbterm&#34;</span><span class=p>,</span> <span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>U_BOOT_CMD</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=n>bootmenu</span><span class=p>,</span> <span class=mi>2</span><span class=p>,</span> <span class=mi>1</span><span class=p>,</span> <span class=n>do_bootmenu</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;show the LCD boot menu&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34; [timeout_sec]</span><span class=se>\n</span><span class=s>&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;    - normal / recovery / fastboot / usbterm, VOL+/- selects,</span><span class=se>\n</span><span class=s>&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;      POWER confirms, default entry usbterm</span><span class=se>\n</span><span class=s>&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=cm>/* ---------------- key diagnostic ---------------- */</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>static</span> <span class=kt>int</span> <span class=nf>do_keytest</span><span class=p>(</span><span class=kt>cmd_tbl_t</span> <span class=o>*</span><span class=n>cmdtp</span><span class=p>,</span> <span class=kt>int</span> <span class=n>flag</span><span class=p>,</span> <span class=kt>int</span> <span class=n>argc</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>                      <span class=kt>char</span> <span class=o>*</span><span class=k>const</span> <span class=n>argv</span><span class=p>[])</span>
+</span></span><span class=line><span class=cl><span class=p>{</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>secs</span> <span class=o>=</span> <span class=p>(</span><span class=n>argc</span> <span class=o>&gt;</span> <span class=mi>1</span><span class=p>)</span> <span class=o>?</span> <span class=nf>simple_strtoul</span><span class=p>(</span><span class=n>argv</span><span class=p>[</span><span class=mi>1</span><span class=p>],</span> <span class=nb>NULL</span><span class=p>,</span> <span class=mi>10</span><span class=p>)</span> <span class=o>:</span> <span class=mi>15</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>    <span class=n>ulong</span> <span class=n>start</span> <span class=o>=</span> <span class=nf>get_timer</span><span class=p>(</span><span class=mi>0</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=kt>int</span> <span class=n>i</span><span class=p>;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;keytest: %d s, EIC160..167 and scan state</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span> <span class=n>secs</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>while</span> <span class=p>((</span><span class=kt>int</span><span class=p>)</span><span class=nf>get_timer</span><span class=p>(</span><span class=n>start</span><span class=p>)</span> <span class=o>&lt;</span> <span class=n>secs</span> <span class=o>*</span> <span class=mi>1000</span><span class=p>)</span> <span class=p>{</span>
+</span></span><span class=line><span class=cl>        <span class=k>for</span> <span class=p>(</span><span class=n>i</span> <span class=o>=</span> <span class=mi>160</span><span class=p>;</span> <span class=n>i</span> <span class=o>&lt;=</span> <span class=mi>167</span><span class=p>;</span> <span class=n>i</span><span class=o>++</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=nf>sprd_eic_request</span><span class=p>(</span><span class=n>i</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>        <span class=nf>udelay</span><span class=p>(</span><span class=mi>1500</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;eic:&#34;</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>        <span class=k>for</span> <span class=p>(</span><span class=n>i</span> <span class=o>=</span> <span class=mi>160</span><span class=p>;</span> <span class=n>i</span> <span class=o>&lt;=</span> <span class=mi>167</span><span class=p>;</span> <span class=n>i</span><span class=o>++</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>            <span class=nf>printf</span><span class=p>(</span><span class=s>&#34; %d=%d&#34;</span><span class=p>,</span> <span class=n>i</span><span class=p>,</span> <span class=nf>sprd_eic_get</span><span class=p>(</span><span class=n>i</span><span class=p>));</span>
+</span></span><span class=line><span class=cl>        <span class=nf>printf</span><span class=p>(</span><span class=s>&#34;  scan=0x%x pwr=%d</span><span class=se>\n</span><span class=s>&#34;</span><span class=p>,</span> <span class=nf>board_key_scan</span><span class=p>(),</span> <span class=nf>pwr_state</span><span class=p>());</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nf>mdelay</span><span class=p>(</span><span class=mi>300</span><span class=p>);</span>
+</span></span><span class=line><span class=cl>    <span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=mi>0</span><span class=p>;</span>
+</span></span><span class=line><span class=cl><span class=p>}</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nf>U_BOOT_CMD</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>    <span class=n>keytest</span><span class=p>,</span> <span class=mi>2</span><span class=p>,</span> <span class=mi>1</span><span class=p>,</span> <span class=n>do_keytest</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34;dump raw key/EIC states (debug)&#34;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s>&#34; [seconds]&#34;</span>
+</span></span><span class=line><span class=cl><span class=p>);</span>
+</span></span></code></pre></td></tr></table></div></div><p><code>ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/Makefile</code>增加<code>bootmenu.o</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-makefile data-lang=makefile><span class=line><span class=cl><span class=nv>obj-y</span>	<span class=o>:=</span> ud710_7h10.o sdio_cfg.o ufs_cfg.o sprd_kp.o modem_entry.o pinmap-ud710.o ldo_sleep.o sprd_bl.o regulator_init.o lcd_printf.o sprd_uart_matrix_cfg.o usbterm.o bootmenu.o
+</span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/board/spreadtrum/ud710_7h10/ud710_7h10.c:158</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=nf>setenv</span><span class=p>(</span><span class=s>&#34;bootcmd&#34;</span><span class=p>,</span> <span class=s>&#34;bootmenu&#34;</span><span class=p>);</span>
+</span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/common/cmd_role.c:50</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=nf>setenv</span><span class=p>(</span><span class=s>&#34;bootcmd&#34;</span><span class=p>,</span> <span class=s>&#34;bootmenu&#34;</span><span class=p>);</span>
+</span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/include/configs/ud710_7h10.h:167</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#define CONFIG_BOOTCOMMAND			&#34;bootmenu&#34;
+</span></span></span></code></pre></td></tr></table></div></div><p>这样就实现了uboot开机进入启动菜单，延时5s没有操作就自动进入usbterm</p><h2 id=七最后的编译流程>七、最后的编译流程</h2><p>最新修改的源码已经推送到github <a class=link href=https://github.com/wangqian06/ud710_bsp target=_blank rel=noopener>ud710_bsp</a>，注意使用ud710_7h10_ctcc分支</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span><span class=lnt> 2
+</span><span class=lnt> 3
+</span><span class=lnt> 4
+</span><span class=lnt> 5
+</span><span class=lnt> 6
+</span><span class=lnt> 7
+</span><span class=lnt> 8
+</span><span class=lnt> 9
+</span><span class=lnt>10
+</span><span class=lnt>11
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_bsp
+</span></span><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_local_noavb
+</span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_bsp
+</span></span><span class=line><span class=cl><span class=nb>source</span> build/envsetup.sh
+</span></span><span class=line><span class=cl>lunch <span class=m>27</span>
+</span></span><span class=line><span class=cl>make <span class=nb>help</span>
+</span></span><span class=line><span class=cl>make distclean <span class=o>&amp;&amp;</span> make bootloader
+</span></span><span class=line><span class=cl>cp -f out/ud710_7h10/dist/u-boot15/u-boot-sign.bin ~/ud710_local_noavb/input_files/uboot.bin
+</span></span><span class=line><span class=cl>bash ud710_local_noavb/noavb.sh
+</span></span><span class=line><span class=cl><span class=c1># 生成的u-boot-sign.bin在ud710_local_noavb/outpuf_files文件夹</span>
+</span></span><span class=line><span class=cl><span class=c1># 可使用spd_dump刷入</span>
+</span></span></code></pre></td></tr></table></div></div><p><strong>下一步考虑实现编译bsp里的Linux内核并运行</strong></p></section><footer class="article-meta article-footer"><section class=article-tags><a href=/tags/ud710/>Ud710</a>
+<a href=/tags/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B7/>天翼一号</a>
+<a href=/tags/avb/>Avb</a>
+<a href=/tags/uboot/>Uboot</a></section><section class="article-copyright inline-meta"><svg class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z"/><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3.5 4 0 100 6"/></svg>
+<span>Licensed under <a class=link href=https://creativecommons.org/licenses/by-nc-sa/4.0/ target=_blank rel=noopener>CC BY-NC-SA 4.0</a></span></section></footer><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css integrity=sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV crossorigin=anonymous><script src=https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js integrity=sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8 crossorigin=anonymous defer></script><script src=https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js integrity=sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05 crossorigin=anonymous defer></script><script>window.addEventListener("DOMContentLoaded",()=>{const e=[".main-article",".widget--toc"];e.forEach(e=>{const t=document.querySelector(e);t&&renderMathInElement(t,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}],ignoredClasses:["gist"]})})})</script></article><aside><h2 class=section-title>相关文章</h2><div class=subsection-list><div class=article-list--tile><article class=has-image><a href=/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E7%8E%A9%E6%9C%BA%E6%95%99%E7%A8%8B/><div class=article-image><img alt="Featured image of post 天翼一号2021玩机教程" height=150 loading=lazy src=/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E7%8E%A9%E6%9C%BA%E6%95%99%E7%A8%8B/reboot-recovery_hu_6a7717f21c4c2b5f.jpg srcset="/p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E7%8E%A9%E6%9C%BA%E6%95%99%E7%A8%8B/reboot-recovery_hu_6a7717f21c4c2b5f.jpg 1x, /p/%E5%A4%A9%E7%BF%BC%E4%B8%80%E5%8F%B72021%E7%8E%A9%E6%9C%BA%E6%95%99%E7%A8%8B/reboot-recovery_hu_9e573d81750d0351.jpg 2x" width=250></div><div class=article-details style="background:linear-gradient(0deg,#dce1e580 0%,#39393cC0 100%)"><h2 class=article-title>天翼一号2021玩机教程</h2></div></a></article><article><a href=/p/linux%E9%9F%B3%E9%A2%91%E7%B3%BB%E7%BB%9F%E7%A0%94%E7%A9%B6alsa-udev-pulseaudio/><div class=article-details><h2 class=article-title>Linux音频系统研究(ALSA Udev PulseAudio)</h2></div></a></article><article><a href=/p/qt-qml%E7%A8%8B%E5%BA%8F%E4%BD%BF%E7%94%A8linuxdeploy%E6%89%93%E5%8C%85appimage/><div class=article-details><h2 class=article-title>qt-qml程序使用linuxdeploy打包appimage</h2></div></a></article><article><a href=/p/deepin20.2-%E7%BC%96%E8%AF%91qt5.15.2/><div class=article-details><h2 class=article-title>deepin20.2 编译qt5.15.2</h2></div></a></article><article><a href=/p/deepin20%E7%BC%96%E8%AF%91ckermit/><div class=article-details><h2 class=article-title>deepin20编译ckermit</h2></div></a></article></div></div></aside><script src=https://giscus.app/client.js data-repo=wangqian06/wangqian06.github.io data-repo-id=R_kgDOUZA0nA data-category=Announcements data-category-id=DIC_kwDOUZA0nM4DFgc2 data-mapping=pathname data-strict=0 data-reactions-enabled=1 data-emit-metadata=0 data-input-position=top data-theme=light data-lang=zh-CN data-loading=lazy crossorigin=anonymous async></script><script>function setGiscusTheme(e){let t=document.querySelector("iframe.giscus-frame");t&&t.contentWindow.postMessage({giscus:{setConfig:{theme:e}}},"https://giscus.app")}(function(){addEventListener("message",t=>{if(event.origin!=="https://giscus.app")return;e()}),window.addEventListener("onColorSchemeChange",e);function e(){setGiscusTheme(document.documentElement.dataset.scheme==="light"?"light":"dark_dimmed")}})()</script><footer class=site-footer><section class=copyright>&copy;
+2026 我的博客</section><section class=powerby>使用 <a href=https://gohugo.io/ target=_blank rel=noopener>Hugo</a> 构建<br>主题 <b><a href=https://github.com/CaiJimmy/hugo-theme-stack target=_blank rel=noopener data-version=4.0.3>Stack</a></b> 由 <a href=https://jimmycai.com target=_blank rel=noopener>Jimmy</a> 设计</section></footer><script type=module>
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script></main></div><script type=text/javascript src=/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js defer></script></body></html>
