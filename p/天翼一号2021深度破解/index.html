@@ -19,7 +19,7 @@
 </span><span class=lnt>4
 </span><span class=lnt>5
 </span><span class=lnt>6
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_bsp
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/xingyuan06/ud710_bsp
 </span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_bsp
 </span></span><span class=line><span class=cl><span class=nb>source</span> build/envsetup.sh
 </span></span><span class=line><span class=cl>lunch <span class=m>27</span>
@@ -39,7 +39,7 @@
 </span></span><span class=line><span class=cl>CVE-2022-38691_38692/patcher ./CVE-2022-38691_38692/cfg/ud710.cfg spl-unlock.bin 
 </span></span><span class=line><span class=cl><span class=c1># 这两步是利用漏洞跳过brom对spl的校验，就是对spl的证书加长进行brom缓冲区溢出攻击</span>
 </span></span><span class=line><span class=cl><span class=c1># 现在spl不会校验任何分区，可以运行任意可执行的uboot</span>
-</span></span></code></pre></td></tr></table></div></div><h4 id=但是目前启动的uboot会卡死死循环了因此需要下一步继续破解>但是目前启动的uboot会卡死，死循环了，因此需要下一步继续破解</h4><h2 id=二破解uboot启动中对sml-teecfg-tos-vbmeta的校验>二、破解uboot启动中对sml teecfg tos vbmeta的校验</h2><p>使用GitHub action noavb（不要用noavbv3黑屏）就可以，也可以使用我本地化的<a class=link href=https://github.com/wangqian06/ud710_local_noavb target=_blank rel=noopener>ud710_local_noavb</a>，把自己编译的uboot，加上原厂的sml，teecfg，tos，vbmeta全部重新签名一遍，就可以正常进入启动安卓内核流程</p><p>注意的是vbmeta要解除avb签名验证，就是用fastboot重新刷一遍，或者二进制编辑一下vbmeta的标志位0x7b=0x03再用spd_dump刷入（注意sdp_dump刷入vbmeta分区，会继续刷入vbmeta_bak分区，但是sdp_dump会修改vbmeta.img的0x7b=0x00，所以会导致vbmeta_bak的flag0x7b=0x00而vbmeta的flag0x7b=0x03，这是工具特性）</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
+</span></span></code></pre></td></tr></table></div></div><h4 id=但是目前启动的uboot会卡死死循环了因此需要下一步继续破解>但是目前启动的uboot会卡死，死循环了，因此需要下一步继续破解</h4><h2 id=二破解uboot启动中对sml-teecfg-tos-vbmeta的校验>二、破解uboot启动中对sml teecfg tos vbmeta的校验</h2><p>使用GitHub action noavb（不要用noavbv3黑屏）就可以，也可以使用我本地化的<a class=link href=https://github.com/xingyuan06/ud710_local_noavb target=_blank rel=noopener>ud710_local_noavb</a>，把自己编译的uboot，加上原厂的sml，teecfg，tos，vbmeta全部重新签名一遍，就可以正常进入启动安卓内核流程</p><p>注意的是vbmeta要解除avb签名验证，就是用fastboot重新刷一遍，或者二进制编辑一下vbmeta的标志位0x7b=0x03再用spd_dump刷入（注意sdp_dump刷入vbmeta分区，会继续刷入vbmeta_bak分区，但是sdp_dump会修改vbmeta.img的0x7b=0x00，所以会导致vbmeta_bak的flag0x7b=0x00而vbmeta的flag0x7b=0x03，这是工具特性）</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bat data-lang=bat><span class=line><span class=cl>fastboot --disable-verity --disable-verification flash vbmeta E:\天翼一号\noavb\noavb-resigned\vbmeta.img
 </span></span></code></pre></td></tr></table></div></div><p>用官方的镜像（sml teecfg tos uboot vbmeta）加上noavb修补后刷入，再加上修改vbmeta的0x7B内容为0x03再次刷入（不修改vbmeta_bak分区）（放在E:\天翼一号\noavb\noavb-resigned），可以正常进安卓系统和twrp解密sdcard。这说明noavb这套修补签名工具是有效的。</p><p>理论上来说直接修改vbmeta的0x0000007B为0x03会导致uboot校验vbmeta不过，会切换到vbmeta_bak，然后因为vbmeta_bak没有修改flag为0x03所以校验通过（参考ud710_bsp/bootloader/u-boot15/lib/secureboot/common/sec_common.c:203-217），然后安卓linux内核启动只看vbmeta，这样原厂镜像经过noavb修补后就正常启动了。</p><h3 id=关键补丁gen_tos-noavb>关键补丁：gen_tos-noavb</h3><p>补丁工具源码在另一个仓库：<a class=link href=https://github.com/TomKing062/action_spd_dump_it/blob/main/gen_tos-noavb.c target=_blank rel=noopener>gen_tos-noavb.c</a>。它对 <code>tos.bin</code> 做的事是：</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
 </span><span class=lnt>2
@@ -58,7 +58,7 @@
 </span><span class=lnt>3
 </span><span class=lnt>4
 </span><span class=lnt>5
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_local_noavb
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/xingyuan06/ud710_local_noavb
 </span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_local_noavb
 </span></span><span class=line><span class=cl><span class=c1># 把自己编译的uboot放在input_files里命名为uboot.bin</span>
 </span></span><span class=line><span class=cl>./noavb.sh
@@ -1304,7 +1304,7 @@ TWRP 找不到 <code>userdata</code>（表现为无法解密 sdcard）。</p><p>
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=nf>setenv</span><span class=p>(</span><span class=s>&#34;bootcmd&#34;</span><span class=p>,</span> <span class=s>&#34;bootmenu&#34;</span><span class=p>);</span>
 </span></span></code></pre></td></tr></table></div></div><p>修改<code>ud710_bsp/bootloader/u-boot15/include/configs/ud710_7h10.h:167</code></p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt>1
 </span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-c data-lang=c><span class=line><span class=cl><span class=cp>#define CONFIG_BOOTCOMMAND			&#34;bootmenu&#34;
-</span></span></span></code></pre></td></tr></table></div></div><p>这样就实现了uboot开机进入启动菜单，延时5s没有操作就自动进入usbterm</p><h2 id=七最后的编译流程>七、最后的编译流程</h2><p>最新修改的源码已经推送到github <a class=link href=https://github.com/wangqian06/ud710_bsp target=_blank rel=noopener>ud710_bsp</a>，注意使用ud710_7h10_ctcc分支</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
+</span></span></span></code></pre></td></tr></table></div></div><p>这样就实现了uboot开机进入启动菜单，延时5s没有操作就自动进入usbterm</p><h2 id=七最后的编译流程>七、最后的编译流程</h2><p>最新修改的源码已经推送到github <a class=link href=https://github.com/xingyuan06/ud710_bsp target=_blank rel=noopener>ud710_bsp</a>，注意使用ud710_7h10_ctcc分支</p><div class=highlight><div class=chroma><table class=lntable><tr><td class=lntd><pre tabindex=0 class=chroma><code><span class=lnt> 1
 </span><span class=lnt> 2
 </span><span class=lnt> 3
 </span><span class=lnt> 4
@@ -1315,8 +1315,8 @@ TWRP 找不到 <code>userdata</code>（表现为无法解密 sdcard）。</p><p>
 </span><span class=lnt> 9
 </span><span class=lnt>10
 </span><span class=lnt>11
-</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_bsp
-</span></span><span class=line><span class=cl>git clone https://github.com/wangqian06/ud710_local_noavb
+</span></code></pre></td><td class=lntd><pre tabindex=0 class=chroma><code class=language-bash data-lang=bash><span class=line><span class=cl>git clone https://github.com/xingyuan06/ud710_bsp
+</span></span><span class=line><span class=cl>git clone https://github.com/xingyuan06/ud710_local_noavb
 </span></span><span class=line><span class=cl><span class=nb>cd</span> ud710_bsp
 </span></span><span class=line><span class=cl><span class=nb>source</span> build/envsetup.sh
 </span></span><span class=line><span class=cl>lunch <span class=m>27</span>
